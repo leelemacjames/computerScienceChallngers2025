@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Computer Science SL - Challenging Practice (Syllabus-Appropriate)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .difficulty-badge {
+            background: #f39c12;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            background: #f0f3ff;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .command-word {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            float: right;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .context-box {
+            background: #f8f9fa;
+            border-left: 3px solid #764ba2;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .code-block .keyword {
+            color: #3498db;
+        }
+
+        .code-block .string {
+            color: #2ecc71;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .guidance {
+            background: #fff9e6;
+            border-left: 3px solid #f39c12;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .guidance strong {
+            color: #d68910;
+        }
+
+        .show-answer-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            border-radius: 8px;
+        }
+
+        .model-answer.show {
+            display: block;
+        }
+
+        .model-answer-header {
+            font-weight: bold;
+            color: #1e7e34;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .key-points {
+            background: #fff3cd;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .key-points strong {
+            color: #856404;
+        }
+
+        .save-indicator {
+            display: none;
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .save-indicator.show {
+            display: inline;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .export-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .export-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .export-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IB Computer Science SL - Challenging Practice</h1>
+        <p class="subtitle">Syllabus-Appropriate Questions Requiring Deeper Analysis</p>
+        <div style="text-align: center;">
+            <span class="difficulty-badge">📚 CHALLENGING SL LEVEL</span>
+        </div>
+
+        <div class="intro">
+            <strong>Instructions:</strong> These questions are within the IB CS SL syllabus but require 
+            deeper thinking and synthesis. They involve evaluating tradeoffs, justifying decisions, 
+            and analyzing scenarios. Answers typically need 2-4 sentences. Your answers are automatically saved.
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EVALUATE</span>
+                A company is choosing between SSD and HDD storage for their file server. Evaluate 
+                the implications of choosing SSD, considering access speed, cost per gigabyte, and 
+                typical use cases.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Evaluate" requires weighing pros and cons. Consider what 
+                the syllabus covers: secondary storage types, characteristics, and appropriate uses.
+            </div>
+            <textarea id="answer-1" placeholder="Type your answer here..." oninput="autoSave(1)"></textarea>
+            <div class="char-count" id="count-1">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(1)">Show Model Answer</button>
+                <span class="save-indicator" id="save-1">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-1">
+                <div class="model-answer-header">Model Answer:</div>
+                SSDs offer significantly faster access speeds than HDDs (no moving parts means faster 
+                data retrieval) which benefits applications requiring quick file access, but they cost 
+                considerably more per gigabyte of storage. For a file server, SSDs would be ideal if 
+                the server handles frequently accessed files or databases requiring fast response times, 
+                but HDDs might be more cost-effective for archival storage where access speed is less 
+                critical and large capacity is needed. The choice depends on balancing performance 
+                requirements against budget constraints.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Speed advantage of SSD explained (1 mark)</li>
+                        <li>Cost disadvantage of SSD identified (1 mark)</li>
+                        <li>Appropriate use case for SSD (1 mark)</li>
+                        <li>Recognition of tradeoff/context-dependent decision (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Explain why databases use indexes and describe one situation where adding an index 
+                might actually decrease performance.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Think about query performance AND the cost of maintaining indexes.
+            </div>
+            <textarea id="answer-2" placeholder="Type your answer here..." oninput="autoSave(2)"></textarea>
+            <div class="char-count" id="count-2">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(2)">Show Model Answer</button>
+                <span class="save-indicator" id="save-2">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-2">
+                <div class="model-answer-header">Model Answer:</div>
+                Indexes speed up data retrieval by creating a sorted reference structure (like a book's 
+                index) that allows the database to find records quickly without scanning the entire 
+                table. However, indexes can decrease performance in tables with frequent INSERT, UPDATE, 
+                or DELETE operations because the database must update not only the table but also all 
+                associated indexes, adding overhead. For example, a transaction table receiving thousands 
+                of new entries per minute might perform better with fewer indexes, accepting slower 
+                queries to maintain faster write speeds.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Purpose of indexes: faster data retrieval (1 mark)</li>
+                        <li>How they work: sorted reference/avoid full table scan (1 mark)</li>
+                        <li>Performance cost: must update indexes on write operations (1 mark)</li>
+                        <li>Appropriate example of when indexes hurt performance (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">JUSTIFY</span>
+                A database designer chooses to denormalize a reporting database that was originally 
+                in Third Normal Form (3NF). Justify this decision by explaining what denormalization 
+                means and when it's appropriate.
+            </div>
+            <div class="context-box">
+                <strong>Context:</strong> The database is used primarily for generating monthly reports 
+                and analytical queries, with updates only occurring once per day.
+            </div>
+            <textarea id="answer-3" placeholder="Type your answer here..." oninput="autoSave(3)"></textarea>
+            <div class="char-count" id="count-3">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(3)">Show Model Answer</button>
+                <span class="save-indicator" id="save-3">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-3">
+                <div class="model-answer-header">Model Answer:</div>
+                Denormalization deliberately introduces redundancy by combining related tables or 
+                duplicating data to reduce the need for complex joins, improving query performance. 
+                This is justified for a reporting database because analytical queries typically join 
+                many normalized tables which is computationally expensive, while denormalized tables 
+                can answer queries faster by pre-joining commonly accessed data. Since the database 
+                updates only once daily (not continuously), the disadvantages of denormalization - 
+                data redundancy and potential update anomalies - are minimal compared to the query 
+                speed benefits. This read-heavy workload makes denormalization an appropriate optimization.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: introducing redundancy/combining tables (1 mark)</li>
+                        <li>Benefit: reduces joins, improves query speed (1 mark)</li>
+                        <li>Cost acknowledged: redundancy, update complexity (1 mark)</li>
+                        <li>Justification: read-heavy workload suits denormalization (1 mark)</li>
+                        <li>Understanding context-dependent design (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">ANALYSE</span>
+                The following code attempts to search an unsorted array:
+            </div>
+            <div class="code-block">
+<span class="keyword">function</span> search(array, target):
+    left = <span class="number">0</span>
+    right = array.length - <span class="number">1</span>
+    <span class="keyword">while</span> left <= right:
+        mid = (left + right) / <span class="number">2</span>
+        <span class="keyword">if</span> array[mid] == target:
+            <span class="keyword">return</span> mid
+        <span class="keyword">else if</span> array[mid] < target:
+            left = mid + <span class="number">1</span>
+        <span class="keyword">else</span>:
+            right = mid - <span class="number">1</span>
+    <span class="keyword">return</span> -<span class="number">1</span>
+            </div>
+            <div class="question-text">
+                Analyse why this code will fail on an unsorted array and what search algorithm should 
+                be used instead.
+            </div>
+            <textarea id="answer-4" placeholder="Type your answer here..." oninput="autoSave(4)"></textarea>
+            <div class="char-count" id="count-4">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(4)">Show Model Answer</button>
+                <span class="save-indicator" id="save-4">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-4">
+                <div class="model-answer-header">Model Answer:</div>
+                This is binary search, which requires a sorted array to function correctly because it 
+                makes assumptions about element ordering - specifically, that if the middle element is 
+                less than the target, all elements to the left are also less. On an unsorted array, 
+                these assumptions are invalid, so the algorithm may incorrectly eliminate the half of 
+                the array containing the target element. For an unsorted array, linear search should be 
+                used instead, checking each element sequentially from start to finish until the target 
+                is found or the array ends - this is slower (O(n) vs O(log n)) but guaranteed to work 
+                without sorted data.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies this as binary search (1 mark)</li>
+                        <li>Explains why it fails: relies on sorted order assumptions (1 mark)</li>
+                        <li>Recommends linear search for unsorted arrays (1 mark)</li>
+                        <li>Shows understanding of algorithm requirements (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">DISCUSS</span>
+                In operating system process scheduling, discuss the advantages and disadvantages of 
+                the Round Robin algorithm compared to First-Come-First-Served (FCFS).
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Consider fairness, response time, and overhead.
+            </div>
+            <textarea id="answer-5" placeholder="Type your answer here..." oninput="autoSave(5)"></textarea>
+            <div class="char-count" id="count-5">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(5)">Show Model Answer</button>
+                <span class="save-indicator" id="save-5">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-5">
+                <div class="model-answer-header">Model Answer:</div>
+                Round Robin allocates a fixed time quantum to each process in turn, providing better 
+                fairness and responsiveness than FCFS, especially for interactive systems where users 
+                expect quick feedback - no process can monopolize the CPU for extended periods. However, 
+                Round Robin introduces context-switching overhead as processes are frequently swapped, 
+                and choosing an appropriate time quantum is challenging (too short wastes time switching; 
+                too long behaves like FCFS). FCFS is simpler with no switching overhead but can suffer 
+                from the "convoy effect" where short processes wait behind long ones, leading to poor 
+                average response times.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Round Robin advantage: fairness and responsiveness (1 mark)</li>
+                        <li>Round Robin disadvantage: context-switching overhead (1 mark)</li>
+                        <li>FCFS advantage: simplicity, no overhead (1 mark)</li>
+                        <li>FCFS disadvantage: convoy effect/poor response time (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                A student's database has the following table structure:
+            </div>
+            <table>
+                <tr>
+                    <th>StudentID</th>
+                    <th>Name</th>
+                    <th>Course1</th>
+                    <th>Course2</th>
+                    <th>Course3</th>
+                </tr>
+                <tr>
+                    <td>001</td>
+                    <td>Alice</td>
+                    <td>Math</td>
+                    <td>Physics</td>
+                    <td>CS</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Bob</td>
+                    <td>Biology</td>
+                    <td>Chemistry</td>
+                    <td>NULL</td>
+                </tr>
+            </table>
+            <div class="question-text">
+                Explain why this violates database normalization principles and describe a better structure.
+            </div>
+            <textarea id="answer-6" placeholder="Type your answer here..." oninput="autoSave(6)"></textarea>
+            <div class="char-count" id="count-6">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(6)">Show Model Answer</button>
+                <span class="save-indicator" id="save-6">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-6">
+                <div class="model-answer-header">Model Answer:</div>
+                This violates First Normal Form (1NF) because it has repeating groups - Course1, Course2, 
+                Course3 are essentially the same attribute repeated, making the structure inflexible 
+                (can't easily handle students with 4 courses or only 1 course without NULL values). 
+                It also makes queries difficult - finding all students taking Math requires checking 
+                three different columns. A better structure would have two tables: a Students table 
+                (StudentID, Name) and an Enrollments table (StudentID, CourseName), where each 
+                student-course combination is a separate record. This eliminates repeating groups, 
+                removes NULL values, and makes it easy to query or modify course enrollments.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies violation: repeating groups/columns (1 mark)</li>
+                        <li>Explains problems: inflexibility, difficult queries (1 mark)</li>
+                        <li>Proposes two-table solution (1 mark)</li>
+                        <li>Explains structure: Students and Enrollments (1 mark)</li>
+                        <li>Shows benefits of normalized structure (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">COMPARE</span>
+                Compare the use of a compiler versus an interpreter for program translation, focusing 
+                on execution speed, error detection, and development workflow.
+            </div>
+            <textarea id="answer-7" placeholder="Type your answer here..." oninput="autoSave(7)"></textarea>
+            <div class="char-count" id="count-7">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(7)">Show Model Answer</button>
+                <span class="save-indicator" id="save-7">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-7">
+                <div class="model-answer-header">Model Answer:</div>
+                Compilers translate the entire program to machine code before execution, resulting in 
+                faster runtime performance and detecting all syntax errors upfront, but requiring 
+                recompilation after every change which slows the development cycle. Interpreters translate 
+                and execute code line-by-line, allowing immediate testing without compilation and making 
+                development more interactive, but producing slower execution and stopping at the first 
+                error encountered. For production software where performance matters, compiled languages 
+                are preferred; for development, testing, and scripting, interpreted languages offer faster 
+                iteration despite slower execution.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Execution speed: compiled faster at runtime (1 mark)</li>
+                        <li>Error detection: compiler finds all errors vs interpreter stops at first (1 mark)</li>
+                        <li>Development: interpreter faster for testing/iteration (1 mark)</li>
+                        <li>Understanding tradeoffs and appropriate uses (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EVALUATE</span>
+                A school wants to move from locally installed software to cloud-based SaaS (Software 
+                as a Service) for their student information system. Evaluate this decision considering 
+                cost, accessibility, and data control.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Present both advantages and disadvantages, then reach a judgment.
+            </div>
+            <textarea id="answer-8" placeholder="Type your answer here..." oninput="autoSave(8)"></textarea>
+            <div class="char-count" id="count-8">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(8)">Show Model Answer</button>
+                <span class="save-indicator" id="save-8">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-8">
+                <div class="model-answer-header">Model Answer:</div>
+                SaaS offers significant advantages: lower upfront costs (subscription vs. licensing and 
+                infrastructure), automatic updates handled by the provider, and accessibility from any 
+                device with internet access, beneficial for remote learning. However, it introduces 
+                concerns about data control and privacy (student data stored on third-party servers), 
+                dependency on internet connectivity (system unavailable during outages), and ongoing 
+                subscription costs that may exceed local software over time. For a school, SaaS is 
+                likely beneficial if they have reliable internet, limited IT staff, and need flexible 
+                access, but they must carefully evaluate the provider's data privacy policies and ensure 
+                compliance with student data protection regulations.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Cost advantage: lower upfront, subscription model (1 mark)</li>
+                        <li>Accessibility advantage: anywhere access (1 mark)</li>
+                        <li>Data control concern: third-party storage, privacy (1 mark)</li>
+                        <li>Dependency concern: requires connectivity (1 mark)</li>
+                        <li>Balanced conclusion based on context (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card">
+            <span class="question-number">Question 9</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Explain how virtual memory allows a computer to run more programs simultaneously than 
+                would fit in physical RAM, and why this might slow down performance.
+            </div>
+            <textarea id="answer-9" placeholder="Type your answer here..." oninput="autoSave(9)"></textarea>
+            <div class="char-count" id="count-9">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(9)">Show Model Answer</button>
+                <span class="save-indicator" id="save-9">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-9">
+                <div class="model-answer-header">Model Answer:</div>
+                Virtual memory uses part of secondary storage (hard disk/SSD) as an extension of RAM, 
+                allowing the operating system to move inactive data from RAM to disk (called "paging out") 
+                and load it back when needed. This enables running more programs than physical RAM capacity 
+                permits because not all program data needs to be in RAM simultaneously. However, this slows 
+                performance because accessing secondary storage is much slower than RAM - when the system 
+                frequently swaps data between RAM and disk (called "thrashing"), the computer spends more 
+                time managing virtual memory than executing programs, causing noticeable slowdown.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Uses secondary storage to extend RAM (1 mark)</li>
+                        <li>Swapping/paging mechanism described (1 mark)</li>
+                        <li>Enables running more programs than RAM size (1 mark)</li>
+                        <li>Performance impact: disk access slower than RAM (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card">
+            <span class="question-number">Question 10</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">ANALYSE</span>
+                A program uses the following recursive function to calculate factorial:
+            </div>
+            <div class="code-block">
+<span class="keyword">function</span> factorial(n):
+    <span class="keyword">if</span> n == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="number">1</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> n * factorial(n - <span class="number">1</span>)
+            </div>
+            <div class="question-text">
+                Analyse what happens when factorial(1000) is called and explain why an iterative 
+                version would be more appropriate.
+            </div>
+            <textarea id="answer-10" placeholder="Type your answer here..." oninput="autoSave(10)"></textarea>
+            <div class="char-count" id="count-10">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(10)">Show Model Answer</button>
+                <span class="save-indicator" id="save-10">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-10">
+                <div class="model-answer-header">Model Answer:</div>
+                Calling factorial(1000) will create 1000 nested function calls, each requiring stack 
+                memory to store return addresses and local variables, likely causing a stack overflow 
+                error because most systems have limited stack space. Each recursive call adds another 
+                frame to the call stack before any can complete, consuming memory linearly with the 
+                input size. An iterative version using a loop would be more appropriate because it uses 
+                constant memory (just a single variable to accumulate the result) regardless of input 
+                size, avoiding stack limitations while producing the same result more efficiently.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies stack overflow risk with deep recursion (1 mark)</li>
+                        <li>Explains cause: 1000 nested calls consume stack memory (1 mark)</li>
+                        <li>Iterative advantage: constant memory use (1 mark)</li>
+                        <li>Understanding memory implications of recursion vs iteration (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h3>Save Your Work</h3>
+            <p>Your answers are automatically saved. Export options:</p>
+            <button class="export-btn" onclick="exportToText()">📄 Export as Text</button>
+            <button class="export-btn" onclick="printAnswers()">🖨️ Print Answers</button>
+            <button class="export-btn" onclick="clearAllAnswers()">🗑️ Clear All Answers</button>
+        </div>
+
+        <div class="footer">
+            IB Computer Science Standard Level | Challenging Practice - Syllabus Appropriate
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            for (let i = 1; i <= 10; i++) {
+                const saved = localStorage.getItem(`cs-challenging-sl-${i}`);
+                if (saved) {
+                    document.getElementById(`answer-${i}`).value = saved;
+                    updateCharCount(i);
+                }
+            }
+        };
+
+        function autoSave(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            localStorage.setItem(`cs-challenging-sl-${questionNum}`, answer);
+            updateCharCount(questionNum);
+            const indicator = document.getElementById(`save-${questionNum}`);
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+
+        function updateCharCount(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            const count = answer.length;
+            document.getElementById(`count-${questionNum}`).textContent = 
+                `${count} character${count !== 1 ? 's' : ''}`;
+        }
+
+        function toggleAnswer(questionNum) {
+            const modelAnswer = document.getElementById(`model-${questionNum}`);
+            modelAnswer.classList.toggle('show');
+            const btn = event.target;
+            btn.textContent = modelAnswer.classList.contains('show') ? 
+                'Hide Model Answer' : 'Show Model Answer';
+        }
+
+        function exportToText() {
+            let text = 'IB Computer Science SL - Challenging Practice\n';
+            text += '=============================================\n\n';
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    text += `Question ${i}:\n${answer}\n\n`;
+                }
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ib-cs-challenging-sl-answers.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printAnswers() {
+            let printWindow = window.open('', '', 'width=800,height=600');
+            let content = '<html><head><title>IB CS Challenging SL Answers</title>';
+            content += '<style>body{font-family:Arial;padding:20px}';
+            content += 'h1{color:#667eea}.question{margin-bottom:30px}';
+            content += '.q-num{font-weight:bold;color:#764ba2}</style></head><body>';
+            content += '<h1>IB Computer Science SL - Challenging Practice</h1>';
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    content += `<div class="question"><p class="q-num">Question ${i}:</p>`;
+                    content += `<p>${answer.replace(/\n/g, '<br>')}</p></div>`;
+                }
+            }
+            content += '</body></html>';
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function clearAllAnswers() {
+            if (confirm('Clear all answers? This cannot be undone.')) {
+                for (let i = 1; i <= 10; i++) {
+                    document.getElementById(`answer-${i}`).value = '';
+                    localStorage.removeItem(`cs-challenging-sl-${questionNum}`);
+                    updateCharCount(i);
+                }
+                alert('All answers cleared!');
+            }
+        }
+    </script>
+</body>
+</html>
+
